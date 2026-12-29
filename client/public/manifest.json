@@ -1,0 +1,33 @@
+{
+  "short_name": "DWA Academy",
+  "name": "Diaspora Wealth Academy — Earn Abroad. Build Wealth. Return Empowered.",
+  "description": "Financial education for migrant workers: manage earnings, build wealth and prepare for a secure return home.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#081c38",
+  "theme_color": "#081c38",
+  "lang": "en",
+  "categories": ["education", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

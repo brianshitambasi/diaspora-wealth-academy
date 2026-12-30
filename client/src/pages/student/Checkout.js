@@ -1,13 +1,25 @@
 import React, { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import api from '../../services/api';
 
 const Checkout = () => {
+  const [searchParams] = useSearchParams();
+  const qType = searchParams.get('type') || 'membership';
+  const qPlan = searchParams.get('plan') || '';
+  const qCourseId = searchParams.get('courseId') || '';
+
   const [plans, setPlans] = useState([]);
   const [courses, setCourses] = useState([]);
   const [payments, setPayments] = useState([]);
-  const [itemType, setItemType] = useState('membership');
-  const [planCode, setPlanCode] = useState('monthly');
-  const [courseId, setCourseId] = useState('');
+  const [itemType, setItemType] = useState(() => {
+    if (qType === 'course') return 'course';
+    if (qType === 'session' || qPlan === 'individual_session') return 'session';
+    return 'membership';
+  });
+  const [planCode, setPlanCode] = useState(() =>
+    ['monthly', 'six_month', 'annual'].includes(qPlan) ? qPlan : 'monthly'
+  );
+  const [courseId, setCourseId] = useState(qCourseId);
   const [phoneNumber, setPhoneNumber] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [polling, setPolling] = useState(false);
@@ -21,17 +33,27 @@ const Checkout = () => {
         api.get('/public/courses'),
         api.get('/payments')
       ]);
-      setPlans(pRes.data?.plans || []);
-      setCourses(cRes.data?.courses || []);
+      const fetchedPlans = pRes.data?.plans || [];
+      const fetchedCourses = cRes.data?.courses || [];
+      setPlans(fetchedPlans);
+      setCourses(fetchedCourses);
       setPayments(payRes.data?.payments || []);
+
+      const membershipPlans = fetchedPlans.filter((p) =>
+        ['monthly', 'six_month', 'annual'].includes(p.planCode)
+      );
+      setPlanCode((prev) => {
+        if (membershipPlans.some((p) => p.planCode === prev)) return prev;
+        return membershipPlans[0]?.planCode || prev;
+      });
     } catch (err) {
-      // ignore
+      // ignore load error
     }
   };
 
-  useEffect(() => { loadData(); }, []);
+  useEffect(() => { loadData(); /* eslint-disable-next-line */ }, []);
 
-  const pollStatus = async (checkoutRequestId) => {
+  const pollStatus = (checkoutRequestId) => {
     setPolling(true);
     let attempts = 0;
     const timer = setInterval(async () => {
@@ -84,6 +106,10 @@ const Checkout = () => {
     }
   };
 
+  const selectedPlan = plans.find((p) => p.planCode === planCode);
+  const selectedCourse = courses.find((c) => c._id === courseId);
+  const sessionPlan = plans.find((p) => p.planCode === 'individual_session');
+
   return (
     <>
       <h2 className="portal-title mb-3">Fees & Checkout</h2>
@@ -92,13 +118,25 @@ const Checkout = () => {
           <div className="portal-card">
             <h5 className="mb-3">Pay via M-Pesa</h5>
             {error && <div className="alert alert-danger py-2 small">{error}</div>}
-            {statusMsg && <div className="alert alert-info py-2 small">{statusMsg}{polling ? ' (checking status…)' : ''}</div>}
+            {statusMsg && (
+              <div className="alert alert-info py-2 small">
+                {statusMsg}{polling ? ' (checking status…)' : ''}
+                {statusMsg.includes('confirmed') && (
+                  <div className="mt-2 d-flex flex-wrap gap-2">
+                    <Link to="/student/courses" className="btn btn-sm btn-dwa-navy">Go to My Courses</Link>
+                    <Link to="/student" className="btn btn-sm btn-outline-secondary">Go to Dashboard</Link>
+                  </div>
+                )}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit}>
               <div className="mb-3">
                 <label className="form-label">What are you paying for?</label>
                 <select className="form-select" value={itemType} onChange={(e) => setItemType(e.target.value)}>
                   <option value="membership">Academy Membership</option>
                   <option value="course">Single Course</option>
+                  <option value="session">Individual Training Session (KES 850)</option>
                 </select>
               </div>
 
@@ -112,6 +150,11 @@ const Checkout = () => {
                       </option>
                     ))}
                   </select>
+                  {selectedPlan && (
+                    <div className="form-text">
+                      {selectedPlan.name}: {selectedPlan.currency || 'KES'} {Number(selectedPlan.price).toLocaleString()}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -126,6 +169,21 @@ const Checkout = () => {
                       </option>
                     ))}
                   </select>
+                  {selectedCourse && (
+                    <div className="form-text">
+                      Selected: {selectedCourse.code} — {selectedCourse.title}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {itemType === 'session' && (
+                <div className="alert alert-light border small mb-3">
+                  <strong>Individual Training Session</strong>
+                  {sessionPlan
+                    ? ` — ${sessionPlan.currency || 'KES'} ${Number(sessionPlan.price).toLocaleString()}`
+                    : ' — KES 850'}
+                  . One live training session with recording and Q&A access.
                 </div>
               )}
 

@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import { FALLBACK_COURSES, FALLBACK_PRICING, FLAGSHIP_FEATURES } from '../data/fallbackData';
+import { useAuth } from '../context/AuthContext';
+import { getCheckoutPath, loginWithNext } from '../utils/authNav';
 
 const TARGET_AUDIENCE = [
   { icon: 'bi-airplane', title: 'Kenyans Preparing to Work Abroad', text: 'Build your financial safety net and pre-departure plan before you fly.' },
@@ -13,6 +15,7 @@ const TARGET_AUDIENCE = [
 ];
 
 const Home = () => {
+  const { token, user } = useAuth();
   const [courses, setCourses] = useState(FALLBACK_COURSES);
   const [pricing, setPricing] = useState(FALLBACK_PRICING);
 
@@ -28,7 +31,7 @@ const Home = () => {
         if (coursesRes.data?.courses?.length) setCourses(coursesRes.data.courses);
         if (pricingRes.data?.plans?.length) setPricing(pricingRes.data.plans);
       } catch (err) {
-        // fallback data stays visible
+        // keep fallback
       }
     };
     loadPublicData();
@@ -36,6 +39,15 @@ const Home = () => {
   }, []);
 
   const featuredPlanCode = 'six_month';
+  const portalPath = user?.role === 'admin' ? '/admin' : '/student';
+  const joinHref = token ? portalPath : '/register';
+
+  const planCheckoutHref = (planCode) => {
+    const target = planCode === 'individual_session'
+      ? getCheckoutPath({ type: 'session' })
+      : getCheckoutPath({ type: 'membership', plan: planCode });
+    return token ? target : loginWithNext(target);
+  };
 
   return (
     <>
@@ -57,8 +69,9 @@ const Home = () => {
               </p>
 
               <div className="d-flex flex-wrap gap-3">
-                <Link to="/register" className="btn btn-dwa-gold">
-                  <i className="bi bi-person-plus me-2"></i>Join the Academy
+                <Link to={joinHref} className="btn btn-dwa-gold">
+                  <i className="bi bi-person-plus me-2"></i>
+                  {token ? 'Open My Portal' : 'Join the Academy'}
                 </Link>
                 <Link to="/courses" className="btn btn-dwa-outline">
                   <i className="bi bi-journal-bookmark me-2"></i>Explore Our Courses
@@ -170,7 +183,12 @@ const Home = () => {
                 manage real money with confidence.
               </p>
               <div className="d-flex flex-wrap gap-3">
-                <Link to="/register" className="btn btn-dwa-gold">Join the Programme</Link>
+                <Link
+                  to={token ? getCheckoutPath({ type: 'membership', plan: 'six_month' }) : '/register'}
+                  className="btn btn-dwa-gold"
+                >
+                  {token ? 'Pay & Join Programme' : 'Join the Programme'}
+                </Link>
                 <Link to="/membership" className="btn btn-dwa-outline">See Membership Options</Link>
               </div>
             </div>
@@ -224,8 +242,11 @@ const Home = () => {
                         <li key={f}><i className="bi bi-check2"></i><span>{f}</span></li>
                       ))}
                     </ul>
-                    <Link to="/register" className={`btn ${isFeatured ? 'btn-dwa-gold' : 'btn-dwa-navy'} w-100`}>
-                      Get Started
+                    <Link
+                      to={planCheckoutHref(plan.planCode)}
+                      className={`btn ${isFeatured ? 'btn-dwa-gold' : 'btn-dwa-navy'} w-100`}
+                    >
+                      {token ? 'Continue to Payment' : 'Get Started'}
                     </Link>
                   </div>
                 </div>
@@ -267,7 +288,9 @@ const Home = () => {
                   discipline, invest with clarity, and prepare for a prosperous return home.
                 </p>
                 <div className="d-flex justify-content-center flex-wrap gap-3 mt-4">
-                  <Link to="/register" className="btn btn-dwa-gold">Join the Academy</Link>
+                  <Link to={joinHref} className="btn btn-dwa-gold">
+                    {token ? 'Open My Portal' : 'Join the Academy'}
+                  </Link>
                   <Link to="/contact" className="btn btn-dwa-outline">Contact Us</Link>
                 </div>
               </div>

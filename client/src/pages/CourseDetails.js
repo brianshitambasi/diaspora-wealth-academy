@@ -2,9 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../services/api';
 import { FALLBACK_COURSES } from '../data/fallbackData';
+import { useAuth } from '../context/AuthContext';
+import { getCheckoutPath, loginWithNext } from '../utils/authNav';
 
 const CourseDetails = () => {
   const { slug } = useParams();
+  const { token } = useAuth();
   const [course, setCourse] = useState(null);
   const [modules, setModules] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -23,7 +26,6 @@ const CourseDetails = () => {
       })
       .catch(() => {
         if (!mounted) return;
-        // fallback lookup
         const fb = FALLBACK_COURSES.find((c) => c.slug === slug);
         if (fb) {
           setCourse(fb);
@@ -56,6 +58,12 @@ const CourseDetails = () => {
       </div>
     );
   }
+
+  const enrollTarget = getCheckoutPath({ type: 'course', courseId: course._id });
+  const enrollHref = token ? enrollTarget : loginWithNext(enrollTarget);
+
+  const membershipTarget = getCheckoutPath({ type: 'membership', plan: 'six_month' });
+  const membershipHref = token ? membershipTarget : '/membership';
 
   return (
     <>
@@ -174,11 +182,11 @@ const CourseDetails = () => {
                   <strong className="small">On completion</strong>
                 </div>
 
-                <Link to="/register" className="btn btn-dwa-gold w-100 mb-2">
-                  Register & Enroll
+                <Link to={enrollHref} className="btn btn-dwa-gold w-100 mb-2">
+                  {token ? 'Enroll & Pay via M-Pesa' : 'Login & Enroll'}
                 </Link>
-                <Link to="/membership" className="btn btn-dwa-navy w-100">
-                  Unlock All Courses via Membership
+                <Link to={membershipHref} className="btn btn-dwa-navy w-100">
+                  {token ? 'Get 6-Month Membership' : 'Unlock All Courses via Membership'}
                 </Link>
 
                 <div className="trust-note mt-3 small">

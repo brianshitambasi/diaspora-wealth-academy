@@ -1,17 +1,27 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { safeNextPath } from '../utils/authNav';
 
 const Register = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const location = useLocation();
+  const { login, token, user } = useAuth();
   const [form, setForm] = useState({
     name: '', email: '', phone: '', password: '', country: '', city: '', whatsappNumber: ''
   });
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
+
+  const nextTarget = safeNextPath(new URLSearchParams(location.search).get('next'));
+
+  // Already logged in → never ask to create account twice
+  if (token && user) {
+    const fallback = user.role === 'admin' ? '/admin' : '/student';
+    return <Navigate to={nextTarget || fallback} replace />;
+  }
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -23,7 +33,7 @@ const Register = () => {
     try {
       const res = await api.post('/auth/register', form);
       login(res.data);
-      navigate('/student', { replace: true });
+      navigate(nextTarget || '/student', { replace: true });
     } catch (err) {
       const data = err.response?.data;
       if (data?.errors?.length) {
@@ -36,6 +46,8 @@ const Register = () => {
       setLoading(false);
     }
   };
+
+  const loginHref = nextTarget ? `/login?next=${encodeURIComponent(nextTarget)}` : '/login';
 
   return (
     <div className="auth-wrap">
@@ -114,7 +126,7 @@ const Register = () => {
           </form>
 
           <div className="text-center mt-3 small">
-            Already have an account? <Link to="/login" className="fw-bold">Log in</Link>
+            Already have an account? <Link to={loginHref} className="fw-bold">Log in</Link>
           </div>
         </div>
       </div>

@@ -1,14 +1,28 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { safeNextPath } from '../utils/authNav';
 
 const Login = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const location = useLocation();
+  const { login, token, user } = useAuth();
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const queryNext = safeNextPath(new URLSearchParams(location.search).get('next'));
+  const stateFrom = location.state?.from
+    ? `${location.state.from.pathname}${location.state.from.search || ''}`
+    : '';
+  const nextTarget = queryNext || safeNextPath(stateFrom);
+
+  // Already logged in → never show login form again
+  if (token && user) {
+    const fallback = user.role === 'admin' ? '/admin' : '/student';
+    return <Navigate to={nextTarget || fallback} replace />;
+  }
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -20,13 +34,16 @@ const Login = () => {
       const res = await api.post('/auth/login', form);
       login(res.data);
       const role = res.data?.user?.role;
-      navigate(role === 'admin' ? '/admin' : '/student', { replace: true });
+      const dest = nextTarget || (role === 'admin' ? '/admin' : '/student');
+      navigate(dest, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }
   };
+
+  const registerHref = nextTarget ? `/register?next=${encodeURIComponent(nextTarget)}` : '/register';
 
   return (
     <div className="auth-wrap">
@@ -61,7 +78,7 @@ const Login = () => {
           </form>
 
           <div className="text-center mt-3 small">
-            Don't have an account? <Link to="/register" className="fw-bold">Create one</Link>
+            Don't have an account? <Link to={registerHref} className="fw-bold">Create one</Link>
           </div>
         </div>
       </div>

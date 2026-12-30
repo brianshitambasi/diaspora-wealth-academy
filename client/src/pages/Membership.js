@@ -2,9 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import { FALLBACK_PRICING } from '../data/fallbackData';
+import { useAuth } from '../context/AuthContext';
+import { getCheckoutPath, loginWithNext } from '../utils/authNav';
 
 const Membership = () => {
+  const { token, user } = useAuth();
   const [plans, setPlans] = useState(FALLBACK_PRICING);
+  const portalPath = user?.role === 'admin' ? '/admin' : '/student';
 
   useEffect(() => {
     let mounted = true;
@@ -15,6 +19,13 @@ const Membership = () => {
       .catch(() => {});
     return () => { mounted = false; };
   }, []);
+
+  const planHref = (plan) => {
+    const target = plan.planCode === 'individual_session'
+      ? getCheckoutPath({ type: 'session' })
+      : getCheckoutPath({ type: 'membership', plan: plan.planCode });
+    return token ? target : loginWithNext(target);
+  };
 
   return (
     <>
@@ -55,10 +66,10 @@ const Membership = () => {
                     ))}
                   </ul>
                   <Link
-                    to="/register"
+                    to={planHref(plan)}
                     className={`btn ${plan.planCode === 'six_month' ? 'btn-dwa-gold' : 'btn-dwa-navy'} w-100`}
                   >
-                    Register for Training
+                    {token ? 'Continue to Payment' : 'Register for Training'}
                   </Link>
                 </div>
               </div>
@@ -80,14 +91,26 @@ const Membership = () => {
             </div>
             <div className="col-lg-5">
               <div className="dwa-card">
-                <h4 style={{ color: 'var(--dwa-navy)' }}>Ready to start?</h4>
+                <h4 style={{ color: 'var(--dwa-navy)' }}>
+                  {token ? 'You are already logged in' : 'Ready to start?'}
+                </h4>
                 <p className="section-subtitle mb-3" style={{ maxWidth: '100%' }}>
-                  Register as a student to access the portal, pay via M-Pesa and start
-                  learning immediately.
+                  {token
+                    ? 'Pick any plan above to continue straight to M-Pesa checkout — no need to create another account.'
+                    : 'Register as a student to access the portal, pay via M-Pesa and start learning immediately.'}
                 </p>
                 <div className="d-flex flex-column gap-2">
-                  <Link to="/register" className="btn btn-dwa-gold">Create Student Account</Link>
-                  <Link to="/login" className="btn btn-dwa-navy">I already have an account</Link>
+                  {token ? (
+                    <>
+                      <Link to="/student/checkout" className="btn btn-dwa-gold">Go to Checkout</Link>
+                      <Link to={portalPath} className="btn btn-dwa-navy">Open My Portal</Link>
+                    </>
+                  ) : (
+                    <>
+                      <Link to="/register" className="btn btn-dwa-gold">Create Student Account</Link>
+                      <Link to="/login" className="btn btn-dwa-navy">I already have an account</Link>
+                    </>
+                  )}
                 </div>
               </div>
             </div>

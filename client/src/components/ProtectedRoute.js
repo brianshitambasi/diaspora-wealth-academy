@@ -7,7 +7,8 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   const location = useLocation();
 
   if (!token) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    const nextUrl = encodeURIComponent(location.pathname + location.search);
+    return <Navigate to={`/login?next=${nextUrl}`} state={{ from: location }} replace />;
   }
 
   if (allowedRoles && user && !allowedRoles.includes(user.role)) {

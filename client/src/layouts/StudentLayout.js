@@ -1,5 +1,5 @@
-import React from 'react';
-import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { NavLink, Outlet, useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const NAV = [
@@ -16,6 +16,10 @@ const NAV = [
 const StudentLayout = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  useEffect(() => { setDrawerOpen(false); }, [location.pathname]);
 
   const handleLogout = () => {
     logout();
@@ -24,7 +28,29 @@ const StudentLayout = () => {
 
   return (
     <div className="portal-shell">
-      <aside className="portal-sidebar">
+      <div className="portal-mobile-bar">
+        <Link to="/student" className="portal-mobile-brand">
+          <span className="dwa-brand-mark">WFEA</span>
+          <span className="portal-mobile-brand-text">
+            <strong>Student Portal</strong>
+            <small>Wealth Financial Empowerment Academy</small>
+          </span>
+        </Link>
+        <button
+          className="portal-mobile-btn"
+          aria-label="Open menu"
+          onClick={() => setDrawerOpen(true)}
+        >
+          <i className="bi bi-list"></i>
+        </button>
+      </div>
+
+      <div
+        className={`portal-drawer-backdrop ${drawerOpen ? 'show' : ''}`}
+        onClick={() => setDrawerOpen(false)}
+      />
+
+      <aside className={`portal-sidebar ${drawerOpen ? 'open' : ''}`}>
         <div className="portal-brand">
           <Link to="/" className="dwa-brand">
             <span className="dwa-brand-mark">WFEA</span>
@@ -33,6 +59,13 @@ const StudentLayout = () => {
               <small>Wealth Financial Empowerment Academy</small>
             </span>
           </Link>
+          <button
+            className="portal-close-btn d-lg-none"
+            aria-label="Close menu"
+            onClick={() => setDrawerOpen(false)}
+          >
+            <i className="bi bi-x-lg"></i>
+          </button>
         </div>
 
         <nav className="portal-nav">
@@ -44,6 +77,7 @@ const StudentLayout = () => {
               className={({ isActive }) =>
                 `portal-nav-link ${isActive ? 'active' : ''}`
               }
+              onClick={() => setDrawerOpen(false)}
             >
               <i className={`bi ${item.icon}`}></i>
               <span>{item.label}</span>

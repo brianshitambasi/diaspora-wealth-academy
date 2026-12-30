@@ -63,10 +63,11 @@ function App() {
             <Route path="/verify/:verificationCode" element={<VerifyCertificate />} />
           </Route>
 
+          {/* Student portal — students only. Admins are redirected to /admin */}
           <Route
             path="/student"
             element={
-              <ProtectedRoute allowedRoles={['student', 'admin']}>
+              <ProtectedRoute allowedRoles={['student']}>
                 <StudentLayout />
               </ProtectedRoute>
             }
@@ -82,6 +83,7 @@ function App() {
             <Route path="checkout" element={<Checkout />} />
           </Route>
 
+          {/* Admin portal — admins only */}
           <Route
             path="/admin"
             element={
@@ -101,6 +103,7 @@ function App() {
             <Route path="certificates" element={<AdminCertificates />} />
             <Route path="pricing" element={<AdminPricing />} />
             <Route path="offers" element={<AdminOffers />} />
+            <Route path="profile" element={<Profile />} />
           </Route>
 
           <Route

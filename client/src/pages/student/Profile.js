@@ -178,7 +178,7 @@ const Profile = () => {
 
             <h5 className="mb-1">{form.name || 'Student'}</h5>
             <div className="text-muted small mb-2">{user?.email}</div>
-            <span className="badge bg-warning text-dark mb-3">Student Account</span>
+            <span className={`badge ${user?.role === "admin" ? "bg-dark" : "bg-warning text-dark"} mb-3`}>{user?.role === "admin" ? "Administrator" : "Student Account"}</span>
 
             <div className="d-grid gap-2">
               <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileChange} style={{ display: 'none' }} />

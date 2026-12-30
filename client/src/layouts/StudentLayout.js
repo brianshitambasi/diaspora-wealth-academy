@@ -53,8 +53,12 @@ const StudentLayout = () => {
 
         <div className="portal-sidebar-footer">
           <div className="portal-user-mini">
-            <div className="portal-avatar">
-              {(user?.name || 'S').charAt(0).toUpperCase()}
+            <div className="portal-avatar overflow-hidden">
+              {user?.avatarUrl ? (
+                <img src={user.avatarUrl} alt={user.name || 'Avatar'} className="portal-avatar-img" />
+              ) : (
+                (user?.name || 'S').charAt(0).toUpperCase()
+              )}
             </div>
             <div className="overflow-hidden">
               <div className="fw-semibold text-truncate" style={{ fontSize: '0.86rem' }}>

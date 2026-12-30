@@ -12,7 +12,8 @@ const NAV = [
   { to: '/admin/live-classes', icon: 'bi-camera-video', label: 'Live Classes' },
   { to: '/admin/certificates', icon: 'bi-award', label: 'Certificates' },
   { to: '/admin/pricing', icon: 'bi-tags', label: 'Pricing' },
-  { to: '/admin/offers', icon: 'bi-megaphone-fill', label: 'Offers & Sales' }
+  { to: '/admin/offers', icon: 'bi-megaphone-fill', label: 'Offers & Sales' },
+  { to: '/admin/profile', icon: 'bi-person-circle', label: 'My Profile' }
 ];
 
 const AdminLayout = () => {
@@ -53,7 +54,13 @@ const AdminLayout = () => {
 
         <div className="portal-sidebar-footer">
           <div className="portal-user-mini">
-            <div className="portal-avatar">{(user?.name || 'A').charAt(0).toUpperCase()}</div>
+            <div className="portal-avatar overflow-hidden">
+              {user?.avatarUrl ? (
+                <img src={user.avatarUrl} alt={user.name || 'Avatar'} className="portal-avatar-img" />
+              ) : (
+                (user?.name || 'A').charAt(0).toUpperCase()
+              )}
+            </div>
             <div className="overflow-hidden">
               <div className="fw-semibold text-truncate" style={{ fontSize: '0.86rem' }}>{user?.name || 'Admin'}</div>
               <div className="text-muted text-truncate" style={{ fontSize: '0.74rem' }}>{user?.email}</div>

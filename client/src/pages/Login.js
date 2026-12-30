@@ -18,10 +18,15 @@ const Login = () => {
     : '';
   const nextTarget = queryNext || safeNextPath(stateFrom);
 
-  // Already logged in → never show login form again
+  const resolveDest = (role) => {
+    if (role === 'admin') {
+      return nextTarget && nextTarget.startsWith('/admin') ? nextTarget : '/admin';
+    }
+    return nextTarget && !nextTarget.startsWith('/admin') ? nextTarget : '/student';
+  };
+
   if (token && user) {
-    const fallback = user.role === 'admin' ? '/admin' : '/student';
-    return <Navigate to={nextTarget || fallback} replace />;
+    return <Navigate to={resolveDest(user.role)} replace />;
   }
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -34,8 +39,7 @@ const Login = () => {
       const res = await api.post('/auth/login', form);
       login(res.data);
       const role = res.data?.user?.role;
-      const dest = nextTarget || (role === 'admin' ? '/admin' : '/student');
-      navigate(dest, { replace: true });
+      navigate(resolveDest(role), { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please check your credentials.');
     } finally {

@@ -26,3 +26,6 @@ client/build/
 server/tmp/
 tmp/
 .vercel/
+**/.env.backup
+.env.backup
+server/.env.backup

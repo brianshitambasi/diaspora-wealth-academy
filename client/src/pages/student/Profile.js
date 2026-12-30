@@ -73,7 +73,9 @@ const Profile = () => {
 
     setUploading(true);
     try {
-      const res = await api.post('/student/profile/avatar', formData);
+      const res = await api.post('/student/profile/avatar', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
       const newAvatar = res.data?.avatarUrl || '';
       setForm((f) => ({ ...f, avatarUrl: newAvatar }));
       setMessage('Profile photo uploaded successfully.');

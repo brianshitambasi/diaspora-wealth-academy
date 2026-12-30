@@ -465,3 +465,193 @@ a { text-decoration: none; }
     bottom: 10px;
   }
 }
+
+/* ---------- FINAL portal mobile overrides (clean drawer) ---------- */
+@media (max-width: 991.98px) {
+  .portal-shell {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+
+  .portal-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 270px !important;
+    max-width: 82vw !important;
+    min-width: 0 !important;
+    height: 100vh !important;
+    z-index: 1050 !important;
+    transform: translateX(-105%) !important;
+    transition: transform 0.22s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    padding: 1rem 0.9rem 1.25rem !important;
+    border-radius: 0 !important;
+  }
+  .portal-sidebar.open {
+    transform: translateX(0) !important;
+  }
+
+  /* Ensure all sidebar children fit within the sidebar width */
+  .portal-sidebar * {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .portal-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.5rem;
+    width: 100%;
+    flex-wrap: nowrap !important;
+    padding: 0 0 0.75rem 0 !important;
+    margin: 0 0 0.75rem 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .portal-brand .dwa-brand {
+    min-width: 0;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.95rem;
+  }
+  .portal-brand .dwa-brand > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .portal-brand .dwa-brand small { display: none; }
+  .portal-close-btn {
+    flex-shrink: 0;
+    margin-left: auto;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portal-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 3px !important;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .portal-nav-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.65rem;
+    width: 100% !important;
+    min-width: 0;
+    padding: 0.68rem 0.8rem !important;
+    font-size: 0.92rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 8px;
+  }
+  .portal-nav-link span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .portal-nav-link i { flex-shrink: 0; }
+
+  .portal-sidebar-footer {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 0.8rem;
+    margin-top: 0.8rem;
+    width: 100%;
+  }
+  .portal-user-mini { width: 100%; min-width: 0; }
+  .portal-user-mini .overflow-hidden { min-width: 0; }
+
+  .portal-main {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  .portal-topbar { display: none !important; }
+}
+
+/* Override the legacy 900px rule that turned sidebar into a top row */
+@media (max-width: 900px) {
+  .portal-shell { flex-direction: column !important; }
+  .portal-sidebar {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    width: 270px !important;
+  }
+  .portal-nav { flex-direction: column !important; flex-wrap: nowrap !important; }
+  .portal-sidebar-footer { margin-left: 0 !important; }
+}
+
+/* Backdrop */
+.portal-drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 11, 22, 0.6);
+  z-index: 1045;
+}
+.portal-drawer-backdrop.show { display: block; }
+
+/* Mobile top bar (visible only on small screens) */
+.portal-mobile-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #050f1f;
+  color: #fff;
+  padding: 0.6rem 0.85rem;
+  position: sticky;
+  top: 0;
+  z-index: 1040;
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 991.98px) {
+  .portal-mobile-bar { display: flex !important; }
+}
+.portal-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  text-decoration: none;
+  min-width: 0;
+  flex: 1;
+}
+.portal-mobile-brand .dwa-brand-mark {
+  width: 32px; height: 32px; font-size: 0.72rem; flex-shrink: 0;
+}
+.portal-mobile-brand-text {
+  display: flex; flex-direction: column; line-height: 1.15; min-width: 0;
+}
+.portal-mobile-brand-text strong {
+  font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.portal-mobile-brand-text small {
+  font-size: 0.55rem; color: var(--dwa-gold-light);
+  letter-spacing: 0.05em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.portal-mobile-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff; border-radius: 8px;
+  width: 38px; height: 38px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.15rem; flex-shrink: 0;
+}

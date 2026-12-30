@@ -1,14 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 
 const Profile = () => {
   const { user, login, token } = useAuth();
+  const fileInputRef = useRef(null);
+
   const [form, setForm] = useState({
     name: '', phone: '', country: '', city: '', whatsappNumber: '', bio: '', avatarUrl: ''
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [preview, setPreview] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
@@ -48,6 +52,46 @@ const Profile = () => {
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
+  const handleFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setError('Please choose an image file (JPG, PNG, WEBP).');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Image is too large. Maximum size is 5MB.');
+      return;
+    }
+    setError('');
+    setMessage('');
+    const localUrl = URL.createObjectURL(file);
+    setPreview(localUrl);
+
+    const formData = new FormData();
+    formData.append('avatar', file);
+
+    setUploading(true);
+    try {
+      const res = await api.post('/student/profile/avatar', formData);
+      const newAvatar = res.data?.avatarUrl || '';
+      setForm((f) => ({ ...f, avatarUrl: newAvatar }));
+      setMessage('Profile photo uploaded successfully.');
+      if (res.data?.user) {
+        login({ token, user: res.data.user });
+      }
+    } catch (err) {
+      setPreview('');
+      setError(
+        err.response?.data?.message ||
+          'Could not upload photo. Make sure Cloudinary is configured on the server.'
+      );
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving(true);
@@ -67,6 +111,8 @@ const Profile = () => {
   };
 
   if (loading) return <div className="text-muted py-5 text-center">Loading profile…</div>;
+
+  const shownAvatar = preview || form.avatarUrl || user?.avatarUrl || '';
 
   return (
     <>
@@ -99,8 +145,8 @@ const Profile = () => {
                   <input name="whatsappNumber" className="form-control" value={form.whatsappNumber} onChange={handleChange} />
                 </div>
                 <div className="col-md-6">
-                  <label className="form-label">Avatar URL (optional)</label>
-                  <input name="avatarUrl" className="form-control" value={form.avatarUrl} onChange={handleChange} />
+                  <label className="form-label">Avatar URL (optional fallback)</label>
+                  <input name="avatarUrl" className="form-control" value={form.avatarUrl} onChange={handleChange} placeholder="Upload a photo on the right instead" />
                 </div>
                 <div className="col-12">
                   <label className="form-label">Short bio</label>
@@ -115,14 +161,33 @@ const Profile = () => {
             </form>
           </div>
         </div>
+
         <div className="col-lg-4">
           <div className="portal-card text-center">
-            <div className="portal-avatar mx-auto mb-3" style={{ width: 72, height: 72, fontSize: '1.8rem' }}>
-              {(form.name || 'S').charAt(0).toUpperCase()}
+            <div className="profile-avatar-wrap mx-auto mb-3">
+              {shownAvatar ? (
+                <img src={shownAvatar} alt={form.name || 'Profile'} className="profile-avatar-img" />
+              ) : (
+                <div className="portal-avatar" style={{ width: 96, height: 96, fontSize: '2.2rem' }}>
+                  {(form.name || 'S').charAt(0).toUpperCase()}
+                </div>
+              )}
             </div>
+
             <h5 className="mb-1">{form.name || 'Student'}</h5>
             <div className="text-muted small mb-2">{user?.email}</div>
-            <span className="badge bg-warning text-dark">Student Account</span>
+            <span className="badge bg-warning text-dark mb-3">Student Account</span>
+
+            <div className="d-grid gap-2">
+              <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileChange} style={{ display: 'none' }} />
+              <button type="button" className="btn btn-dwa-navy btn-sm" onClick={() => fileInputRef.current && fileInputRef.current.click()} disabled={uploading}>
+                <i className="bi bi-camera me-1"></i>
+                {uploading ? 'Uploading photo…' : 'Upload / Change Photo'}
+              </button>
+              <div className="text-muted" style={{ fontSize: '0.75rem' }}>
+                JPG, PNG or WEBP • max 5MB. Stored securely on Cloudinary.
+              </div>
+            </div>
           </div>
         </div>
       </div>

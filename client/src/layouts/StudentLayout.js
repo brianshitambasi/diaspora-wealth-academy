@@ -27,10 +27,10 @@ const StudentLayout = () => {
       <aside className="portal-sidebar">
         <div className="portal-brand">
           <Link to="/" className="dwa-brand">
-            <span className="dwa-brand-mark">DWA</span>
+            <span className="dwa-brand-mark">WFEA</span>
             <span>
               Student Portal
-              <small>Diaspora Wealth Academy</small>
+              <small>Wealth Financial Empowerment Academy</small>
             </span>
           </Link>
         </div>

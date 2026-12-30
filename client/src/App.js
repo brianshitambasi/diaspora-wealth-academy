@@ -37,6 +37,7 @@ import AdminAnnouncements from './pages/admin/AdminAnnouncements';
 import AdminLiveClasses from './pages/admin/AdminLiveClasses';
 import AdminCertificates from './pages/admin/AdminCertificates';
 import AdminPricing from './pages/admin/AdminPricing';
+import AdminOffers from './pages/admin/AdminOffers';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -99,6 +100,7 @@ function App() {
             <Route path="live-classes" element={<AdminLiveClasses />} />
             <Route path="certificates" element={<AdminCertificates />} />
             <Route path="pricing" element={<AdminPricing />} />
+            <Route path="offers" element={<AdminOffers />} />
           </Route>
 
           <Route

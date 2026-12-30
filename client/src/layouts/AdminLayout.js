@@ -11,7 +11,8 @@ const NAV = [
   { to: '/admin/announcements', icon: 'bi-megaphone', label: 'Announcements' },
   { to: '/admin/live-classes', icon: 'bi-camera-video', label: 'Live Classes' },
   { to: '/admin/certificates', icon: 'bi-award', label: 'Certificates' },
-  { to: '/admin/pricing', icon: 'bi-tags', label: 'Pricing' }
+  { to: '/admin/pricing', icon: 'bi-tags', label: 'Pricing' },
+  { to: '/admin/offers', icon: 'bi-megaphone-fill', label: 'Offers & Sales' }
 ];
 
 const AdminLayout = () => {
@@ -28,10 +29,10 @@ const AdminLayout = () => {
       <aside className="portal-sidebar">
         <div className="portal-brand">
           <Link to="/admin" className="dwa-brand">
-            <span className="dwa-brand-mark">DWA</span>
+            <span className="dwa-brand-mark">WFEA</span>
             <span>
               Admin Panel
-              <small>Diaspora Wealth Academy</small>
+              <small>Wealth Financial Empowerment Academy</small>
             </span>
           </Link>
         </div>

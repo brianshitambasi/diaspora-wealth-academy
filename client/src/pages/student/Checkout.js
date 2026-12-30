@@ -17,7 +17,7 @@ const Checkout = () => {
     return 'membership';
   });
   const [planCode, setPlanCode] = useState(() =>
-    ['monthly', 'six_month', 'annual'].includes(qPlan) ? qPlan : 'monthly'
+    ['monthly', 'six_month'].includes(qPlan) ? qPlan : 'monthly'
   );
   const [courseId, setCourseId] = useState(qCourseId);
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -40,7 +40,7 @@ const Checkout = () => {
       setPayments(payRes.data?.payments || []);
 
       const membershipPlans = fetchedPlans.filter((p) =>
-        ['monthly', 'six_month', 'annual'].includes(p.planCode)
+        ['monthly', 'six_month'].includes(p.planCode)
       );
       setPlanCode((prev) => {
         if (membershipPlans.some((p) => p.planCode === prev)) return prev;
@@ -144,7 +144,7 @@ const Checkout = () => {
                 <div className="mb-3">
                   <label className="form-label">Choose membership plan</label>
                   <select className="form-select" value={planCode} onChange={(e) => setPlanCode(e.target.value)}>
-                    {plans.filter((p) => ['monthly','six_month','annual'].includes(p.planCode)).map((p) => (
+                    {plans.filter((p) => ['monthly','six_month'].includes(p.planCode)).map((p) => (
                       <option key={p.planCode} value={p.planCode}>
                         {p.name} — {p.currency || 'KES'} {Number(p.price).toLocaleString()}
                       </option>

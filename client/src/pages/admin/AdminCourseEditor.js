@@ -58,7 +58,10 @@ const AdminCourseEditor = () => {
         isFlagship: !!course.isFlagship,
         isPublished: !!course.isPublished,
         order: Number(course.order) || 0,
-        learningObjectives: course.learningObjectives || []
+        learningObjectives: course.learningObjectives || [],
+        offerPrice: Number(course.offerPrice) || 0,
+        offerLabel: course.offerLabel || '',
+        isOfferActive: !!course.isOfferActive
       };
       await api.put(`/admin/courses/${id}`, payload);
       flash('Course updated.');
@@ -226,6 +229,9 @@ const AdminCourseEditor = () => {
                 <label htmlFor="e-isPublished" className="form-check-label">Published</label>
               </div>
             </div>
+            <div className="col-md-3"><label className="form-label">Offer Price (KES)</label><input type="number" name="offerPrice" className="form-control" value={course.offerPrice || 0} onChange={handleCourseField} /></div>
+            <div className="col-md-5"><label className="form-label">Offer Label</label><input name="offerLabel" className="form-control" placeholder="e.g. 20% OFF" value={course.offerLabel || ''} onChange={handleCourseField} /></div>
+            <div className="col-md-4 d-flex align-items-end"><div className="form-check"><input type="checkbox" id="e-isOffer" name="isOfferActive" className="form-check-input" checked={!!course.isOfferActive} onChange={handleCourseField} /><label htmlFor="e-isOffer" className="form-check-label">Offer Active</label></div></div>
             <div className="col-12">
               <button className="btn btn-dwa-gold" disabled={saving}>{saving ? 'Saving…' : 'Save Course'}</button>
             </div>

@@ -50,9 +50,9 @@ const Login = () => {
       <div className="container">
         <div className="auth-card">
           <div className="text-center mb-3">
-            <span className="dwa-brand-mark mx-auto mb-2">DWA</span>
+            <span className="dwa-brand-mark mx-auto mb-2">WFEA</span>
             <h2 className="mb-1">Welcome back</h2>
-            <p className="text-muted small mb-0">Log in to your Diaspora Wealth Academy account</p>
+            <p className="text-muted small mb-0">Log in to your Wealth Financial Empowerment Academy account</p>
           </div>
 
           {error && <div className="alert alert-danger py-2 small">{error}</div>}

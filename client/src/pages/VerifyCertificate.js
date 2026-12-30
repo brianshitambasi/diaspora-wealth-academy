@@ -38,7 +38,7 @@ const VerifyCertificate = () => {
               <>
                 <i className="bi bi-patch-check-fill display-4 text-success"></i>
                 <h3 className="mt-2 mb-1">Certificate Valid</h3>
-                <p className="text-muted small">This certificate was issued by Diaspora Wealth Academy.</p>
+                <p className="text-muted small">This certificate was issued by Wealth Financial Empowerment Academy.</p>
                 <div className="text-start bg-light p-3 rounded mt-3">
                   <div className="mb-2"><strong>Student:</strong> {state.certificate.studentName}</div>
                   <div className="mb-2"><strong>Course:</strong> {state.certificate.courseTitle}</div>

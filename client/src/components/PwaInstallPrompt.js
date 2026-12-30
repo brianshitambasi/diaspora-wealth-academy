@@ -59,10 +59,10 @@ const PwaInstallPrompt = () => {
   return (
     <div className="pwa-install-banner" role="dialog" aria-label="Install app">
       <div className="pwa-install-inner">
-        <div className="pwa-install-icon">DWA</div>
+        <div className="pwa-install-icon">WFEA</div>
         <div className="pwa-install-text">
           <div className="fw-bold" style={{ fontSize: '0.9rem', color: '#081c38' }}>
-            Install Diaspora Wealth Academy
+            Install Wealth Financial Empowerment Academy
           </div>
           <div className="text-muted" style={{ fontSize: '0.78rem' }}>
             {isIos

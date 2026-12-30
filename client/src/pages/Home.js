@@ -63,7 +63,7 @@ const Home = () => {
               <h1>YOUR JOURNEY ABROAD SHOULD BUILD MORE THAN JUST AN INCOME.</h1>
 
               <p className="lead-copy">
-                At Diaspora Wealth Academy, we equip migrant workers with the
+                At Wealth Financial Empowerment Academy, we equip migrant workers with the
                 financial knowledge and practical skills to manage their
                 earnings, build wealth and create a financially secure future.
               </p>
@@ -154,9 +154,7 @@ const Home = () => {
                   <div className="mt-auto">
                     <div className="course-meta">
                       <span><i className="bi bi-clock me-1"></i>{course.duration}</span>
-                      <span className="course-price">
-                        {course.currency || 'KES'} {Number(course.price || 0).toLocaleString()}
-                      </span>
+                      <span className="course-price">{course.isOfferActive && Number(course.offerPrice)>0 ? (<><span className="text-muted text-decoration-line-through me-1" style={{fontSize:'0.8em'}}>{course.currency||'KES'} {Number(course.price).toLocaleString()}</span><span className="text-danger">{course.currency||'KES'} {Number(course.offerPrice).toLocaleString()}</span></>) : (<>{course.currency||'KES'} {Number(course.price).toLocaleString()}</>)}</span>
                     </div>
                     <div className="mt-3">
                       <Link to={`/courses/${course.slug}`} className="btn btn-dwa-navy btn-sm w-100 py-2">
@@ -263,7 +261,7 @@ const Home = () => {
               <span className="section-kicker">About the Founder</span>
               <h2 className="section-title">Led by Paul Baraza</h2>
               <p className="section-subtitle mb-3">
-                Diaspora Wealth Academy was founded by Paul Baraza to solve a real problem:
+                Wealth Financial Empowerment Academy was founded by Paul Baraza to solve a real problem:
                 too many hardworking migrants send money home without a clear plan for building
                 lasting wealth.
               </p>
@@ -273,7 +271,7 @@ const Home = () => {
                 generational security.
               </p>
               <div className="trust-note mb-4">
-                <strong>Important clarification:</strong> Diaspora Wealth Academy is a financial
+                <strong>Important clarification:</strong> Wealth Financial Empowerment Academy is a financial
                 education institution. We are <strong>not</strong> a recruitment agency,
                 travel agency or investment company.
               </div>
@@ -281,7 +279,7 @@ const Home = () => {
             </div>
             <div className="col-lg-6">
               <div className="p-4 p-lg-5 text-center" style={{ background: 'linear-gradient(135deg, #081c38 0%, #102a4c 100%)', borderRadius: '18px', color: '#fff' }}>
-                <div className="dwa-brand-mark mx-auto mb-3" style={{ width: 64, height: 64, fontSize: '1.25rem' }}>DWA</div>
+                <div className="dwa-brand-mark mx-auto mb-3" style={{ width: 64, height: 64, fontSize: '1.25rem' }}>WFEA</div>
                 <h4 className="text-white mb-2">Earn Abroad. Build Wealth. Return Empowered.</h4>
                 <p style={{ color: 'rgba(255,255,255,0.78)', fontSize: '0.95rem', lineHeight: 1.7 }}>
                   Join a growing community of migrant workers learning to manage earnings with

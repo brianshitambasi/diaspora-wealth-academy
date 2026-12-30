@@ -119,7 +119,7 @@ const Contact = () => {
               </div>
 
               <div className="trust-note">
-                <strong>Please note:</strong> Diaspora Wealth Academy is a financial
+                <strong>Please note:</strong> Wealth Financial Empowerment Academy is a financial
                 education institution. We do not offer job placement, visas, travel
                 bookings, or investment schemes.
               </div>

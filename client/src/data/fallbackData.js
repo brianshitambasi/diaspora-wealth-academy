@@ -12,7 +12,6 @@ export const FALLBACK_PRICING = [
   { planCode: 'individual_session', name: 'Individual Training Session', price: 850, currency: 'KES', durationDays: 1, description: 'One focused live training session', features: ['One live session', 'Session recording', 'Q&A access'] },
   { planCode: 'monthly', name: 'Monthly Membership', price: 3000, currency: 'KES', durationDays: 30, description: 'Full portal access for 30 days', features: ['All 7 courses', 'Live classes', 'WhatsApp community'] },
   { planCode: 'six_month', name: 'Six-Month Membership', price: 16500, currency: 'KES', durationDays: 180, description: 'Full portal access for 6 months', features: ['All 7 courses', 'Live classes', 'WhatsApp community', 'Priority support'] },
-  { planCode: 'annual', name: 'Annual Membership', price: 30000, currency: 'KES', durationDays: 365, description: 'Full portal access for 12 months', features: ['All 7 courses', 'Live classes', 'WhatsApp community', 'Priority support', 'Certificate'] }
 ];
 
 export const FLAGSHIP_FEATURES = [

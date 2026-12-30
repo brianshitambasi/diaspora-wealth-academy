@@ -32,7 +32,7 @@ const Certificates = () => {
             <div className="col-md-6" key={c._id}>
               <div className="portal-card">
                 <div className="d-flex justify-content-between align-items-start mb-2">
-                  <span className="course-code-badge">{c.course?.code || 'DWA'}</span>
+                  <span className="course-code-badge">{c.course?.code || 'WFEA'}</span>
                   <i className="bi bi-patch-check-fill fs-4 text-warning"></i>
                 </div>
                 <h5 className="course-title mb-1" style={{ fontSize: '1.02rem' }}>{c.courseTitle}</h5>

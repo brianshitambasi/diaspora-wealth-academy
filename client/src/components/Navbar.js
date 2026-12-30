@@ -27,9 +27,9 @@ const Navbar = () => {
     <nav className="navbar navbar-expand-lg navbar-dark dwa-navbar sticky-top">
       <div className="container">
         <Link className="navbar-brand dwa-brand" to="/" onClick={close}>
-          <span className="dwa-brand-mark">DWA</span>
+          <span className="dwa-brand-mark">WFEA</span>
           <span className="dwa-brand-text">
-            Diaspora Wealth Academy
+            Wealth Financial Empowerment Academy
             <small>Earn Abroad. Build Wealth. Return Empowered.</small>
           </span>
         </Link>

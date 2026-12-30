@@ -1,4 +1,4 @@
-/* Diaspora Wealth Academy Service Worker — production PWA shell caching */
+/* Wealth Financial Empowerment Academy Service Worker — production PWA shell caching */
 const CACHE_VERSION = 'dwa-v1';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;

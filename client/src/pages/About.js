@@ -8,7 +8,7 @@ const About = () => (
         <span className="section-kicker">About Us</span>
         <h1>Financial education built for the diaspora</h1>
         <p>
-          Diaspora Wealth Academy exists to help migrant workers turn income abroad
+          Wealth Financial Empowerment Academy exists to help migrant workers turn income abroad
           into lasting wealth, security and opportunity back home.
         </p>
       </div>
@@ -23,7 +23,7 @@ const About = () => (
             <p className="section-subtitle mb-3">
               Millions of Kenyans and other African workers leave home every year to work
               abroad. Many earn a decent income — yet return home with little to show for it.
-              Diaspora Wealth Academy was founded to change that story.
+              Wealth Financial Empowerment Academy was founded to change that story.
             </p>
             <p className="section-subtitle mb-3">
               We teach practical money management, banking, investing, entrepreneurship and
@@ -41,7 +41,7 @@ const About = () => (
           </div>
           <div className="col-lg-5">
             <div className="p-4 p-lg-5" style={{ background: 'linear-gradient(135deg, #081c38 0%, #102a4c 100%)', borderRadius: 18, color: '#fff' }}>
-              <div className="dwa-brand-mark mb-3">DWA</div>
+              <div className="dwa-brand-mark mb-3">WFEA</div>
               <h4 className="text-white mb-3">What we stand for</h4>
               {[
                 'Financial intelligence over quick fixes',
@@ -68,7 +68,7 @@ const About = () => (
             <span className="section-kicker">Important Clarification</span>
             <h2 className="section-title">We are an education institution — nothing else</h2>
             <div className="trust-note mb-3">
-              <strong>Diaspora Wealth Academy is a financial education institution.</strong>{' '}
+              <strong>Wealth Financial Empowerment Academy is a financial education institution.</strong>{' '}
               We are <strong>not</strong> a recruitment agency, travel agency, or investment
               company. We do not promise jobs abroad, visas, or investment returns. Our role
               is purely to educate, equip and empower.
@@ -85,7 +85,7 @@ const About = () => (
             <span className="section-kicker">Founder</span>
             <h2 className="section-title">Paul Baraza</h2>
             <p className="section-subtitle mb-3">
-              Paul Baraza founded Diaspora Wealth Academy after witnessing firsthand how
+              Paul Baraza founded Wealth Financial Empowerment Academy after witnessing firsthand how
               hardworking migrants struggle to convert overseas income into lasting wealth.
             </p>
             <p className="section-subtitle mb-4">

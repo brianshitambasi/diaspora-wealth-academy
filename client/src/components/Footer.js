@@ -12,9 +12,9 @@ const Footer = () => {
         <div className="row g-4">
           <div className="col-lg-4">
             <div className="dwa-brand mb-3">
-              <span className="dwa-brand-mark">DWA</span>
+              <span className="dwa-brand-mark">WFEA</span>
               <span>
-                Diaspora Wealth Academy
+                Wealth Financial Empowerment Academy
                 <small>Earn Abroad. Build Wealth. Return Empowered.</small>
               </span>
             </div>
@@ -62,7 +62,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
-          <span>© {new Date().getFullYear()} Diaspora Wealth Academy. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Wealth Financial Empowerment Academy. All rights reserved.</span>
           <span>Financial Education • Personal Development • Entrepreneurship</span>
         </div>
       </div>

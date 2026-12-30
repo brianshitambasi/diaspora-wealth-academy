@@ -54,7 +54,7 @@ const Register = () => {
       <div className="container">
         <div className="auth-card" style={{ maxWidth: 600 }}>
           <div className="text-center mb-3">
-            <span className="dwa-brand-mark mx-auto mb-2">DWA</span>
+            <span className="dwa-brand-mark mx-auto mb-2">WFEA</span>
             <h2 className="mb-1">Join the Academy</h2>
             <p className="text-muted small mb-0">Create your student account to start learning</p>
           </div>

@@ -63,9 +63,7 @@ const Courses = () => {
                     <div className="mt-auto">
                       <div className="course-meta">
                         <span><i className="bi bi-clock me-1"></i>{course.duration}</span>
-                        <span className="course-price">
-                          {course.currency || 'KES'} {Number(course.price || 0).toLocaleString()}
-                        </span>
+                        <span className="course-price">{course.isOfferActive && Number(course.offerPrice)>0 ? (<><span className="text-muted text-decoration-line-through me-1" style={{fontSize:'0.8em'}}>{course.currency||'KES'} {Number(course.price).toLocaleString()}</span><span className="text-danger">{course.currency||'KES'} {Number(course.offerPrice).toLocaleString()}</span></>) : (<>{course.currency||'KES'} {Number(course.price).toLocaleString()}</>)}</span>
                       </div>
                       <div className="d-flex gap-2 mt-3">
                         <Link to={`/courses/${course.slug}`} className="btn btn-dwa-navy btn-sm flex-grow-1 py-2">
